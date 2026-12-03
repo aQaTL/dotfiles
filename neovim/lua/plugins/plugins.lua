@@ -37,8 +37,8 @@ return {
 	},
 	{
 		"nvim-telescope/telescope.nvim",
-		--tag = "0.1.8",
-		commit = "b4da76b",
+		tag = "v0.2.2",
+		--commit = "b4da76b",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"nvim-telescope/telescope-file-browser.nvim",
@@ -82,7 +82,7 @@ return {
 	},
 	{
 		"nvim-tree/nvim-tree.lua",
-		tag = "v1.12.0",
+		tag = "v1.20.0",
 		config = function()
 			require("nvim-tree").setup({
 				sync_root_with_cwd = true,

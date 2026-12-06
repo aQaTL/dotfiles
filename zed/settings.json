@@ -47,6 +47,7 @@
     "model_parameters": []
   },
   "project_panel": {
+    "hide_gitignore": false,
     "dock": "right"
   },
   "base_keymap": "JetBrains",

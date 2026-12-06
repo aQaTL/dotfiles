@@ -14,6 +14,7 @@
       "ctrl-shift-f": "project_search::SearchInNew",
       "F6": "task::Spawn",
       "alt-w": ["pane::CloseActiveItem", { "close_pinned": false }],
+      "ctrl-b": "git::ViewFile"
     },
     "unbind": {
       "ctrl-k": "git_panel::ToggleFocus"
@@ -103,47 +104,6 @@
     },
   },
   {
-    "bindings": {
-      "ctrl-b": "git::ViewFile"
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "ctrl-shift-k": "editor::GoToPreviousHunk"
-    }
-  },
-  {
-    "context": "Editor",
-    "unbind": {
-      "ctrl-alt-shift-up": "editor::GoToPreviousHunk"
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "ctrl-shift-j": "editor::GoToHunk"
-    }
-  },
-  {
-    "context": "Editor",
-    "unbind": {
-      "ctrl-alt-shift-down": "editor::GoToHunk"
-    }
-  },
-  {
-    "context": "Editor",
-    "bindings": {
-      "f7": "editor::FindAllReferences"
-    }
-  },
-  {
-    "context": "Editor",
-    "unbind": {
-      "alt-f7": "editor::FindAllReferences"
-    }
-  },
-  {
     "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
     "unbind": {
       "alt-b": "editor::MoveToStartOfLargerSyntaxNode"
@@ -152,13 +112,19 @@
   {
     "context": "Editor",
     "bindings": {
-      "alt-b": "git::Blame"
+      "alt-b": "git::Blame",
+      "f7": "editor::FindAllReferences",
+      "ctrl-shift-k": "editor::GoToPreviousHunk"
     }
   },
   {
     "context": "Editor",
     "unbind": {
-      "alt-g b": "git::Blame"
+      "alt-g b": "git::Blame",
+      "alt-f7": "editor::FindAllReferences",
+      "ctrl-alt-shift-down": "editor::GoToHunk",
+      "ctrl-alt-shift-up": "editor::GoToPreviousHunk",
+      "ctrl-shift-j": "editor::GoToHunk"
     }
   },
   {

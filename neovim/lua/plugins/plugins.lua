@@ -19,7 +19,8 @@ return {
 		"ellisonleao/gruvbox.nvim",
 		config = function()
 			require("gruvbox").setup({
-				contrast = "hard"
+				-- contrast = "hard"
+				contrast = ""
 			})
 
 			local theme_preference = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme")

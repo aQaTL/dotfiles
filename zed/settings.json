@@ -64,7 +64,7 @@
   "wrap_guides": [100],
   "theme": {
     "mode": "system",
-    "light": "Gruvbox Light Hard",
+    "light": "Gruvbox Light",
     "dark": "Gruvbox Dark Hard"
   },
   "restore_on_startup": "empty_tab",

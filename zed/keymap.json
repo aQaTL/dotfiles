@@ -114,7 +114,8 @@
     "bindings": {
       "alt-b": "git::Blame",
       "f7": "editor::FindAllReferences",
-      "ctrl-shift-k": "editor::GoToPreviousHunk"
+      "ctrl-shift-j": "editor::GoToHunk",
+      "ctrl-shift-k": "editor::GoToPreviousHunk",
     }
   },
   {
@@ -124,7 +125,6 @@
       "alt-f7": "editor::FindAllReferences",
       "ctrl-alt-shift-down": "editor::GoToHunk",
       "ctrl-alt-shift-up": "editor::GoToPreviousHunk",
-      "ctrl-shift-j": "editor::GoToHunk"
     }
   },
   {

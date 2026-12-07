@@ -55,7 +55,12 @@
   "autosave": "on_focus_change",
   "format_on_save": "off",
   "ui_font_size": 16.0,
-  "buffer_font_size": 15.8,
+  "linux": {
+    "buffer_font_size": 16.5,
+  },
+  "windows": {
+    "buffer_font_size": 15.8,
+  },
   "buffer_line_height": {
     "custom": 1.2000000476837158
   },

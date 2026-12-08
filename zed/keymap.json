@@ -14,7 +14,9 @@
       "ctrl-shift-f": "project_search::SearchInNew",
       "F6": "task::Spawn",
       "alt-w": ["pane::CloseActiveItem", { "close_pinned": false }],
-      "ctrl-b": "git::ViewFile"
+      "ctrl-b": "git::ViewFile",
+      "dead_cedilla": "workspace::ZoomIn",
+      "endash": "workspace::ZoomOut",
     },
     "unbind": {
       "ctrl-k": "git_panel::ToggleFocus"
@@ -65,7 +67,15 @@
       "ctrl-l": "workspace::ActivateNextPane",
       "ctrl-shift-o": "project_symbols::Toggle",
       "F9": "project_symbols::Toggle",
-      "alt-,": [
+      "alt-]": [
+        "workspace::MoveItemToPaneInDirection",
+        {
+          "direction": "right",
+          "focus": true,
+          "clone": false,
+        },
+      ],
+      "alt-[": [
         "workspace::MoveItemToPaneInDirection",
         {
           "direction": "left",
@@ -73,12 +83,20 @@
           "clone": false,
         },
       ],
+      "alt-,": [
+        "workspace::MoveItemToPaneInDirection",
+        {
+          "direction": "left",
+          "focus": true,
+          "clone": true,
+        },
+      ],
       "alt-.": [
         "workspace::MoveItemToPaneInDirection",
         {
           "direction": "right",
           "focus": true,
-          "clone": false,
+          "clone": true,
         },
       ],
     },

@@ -61,12 +61,14 @@
     "bindings": {
       "ctrl-v": "editor::Paste",
       "F1": "editor::Hover",
-      "F2": "project_symbols::Toggle",
+      "F2": "file_finder::Toggle",
       "F3": "buffer_search::Deploy",
       "shift-F3": "buffer_search::DeployReplace",
       "ctrl-l": "workspace::ActivateNextPane",
       "ctrl-shift-o": "project_symbols::Toggle",
       "F9": "project_symbols::Toggle",
+      "ctrl-k": "pane::ActivateNextItem",
+      "ctrl-j": "pane::ActivatePreviousItem",
       "alt-]": [
         "workspace::MoveItemToPaneInDirection",
         {
@@ -149,6 +151,16 @@
     "context": "GitPanel",
       "bindings": {
       "ctrl-d": "git::OpenFileDiff"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-alt-j": "editor::FindNextMatch"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-alt-k": "editor::FindPreviousMatch"
     }
   }
 ]

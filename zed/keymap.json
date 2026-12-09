@@ -162,5 +162,22 @@
     "bindings": {
       "ctrl-alt-k": "editor::FindPreviousMatch"
     }
+  },
+  {
+    "context": "Editor",
+      "bindings": {
+      "alt-j": "editor::GoToNextSymbol"
+    }
+  },
+  {
+    "context": "Editor",
+      "bindings": {
+      "alt-k": "editor::GoToPreviousSymbol"
+    }
+  },
+  {
+    "bindings": {
+      "alt-f9": "outline_panel::ToggleSymbols"
+    }
   }
 ]

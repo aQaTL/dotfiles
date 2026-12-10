@@ -179,5 +179,13 @@
     "bindings": {
       "alt-f9": "outline_panel::ToggleSymbols"
     }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-e": "editor::ExpandAllDiffHunks",
+      "ctrl-alt-c": "editor::CollapseAllDiffHunks",
+      "ctrl-alt-x": "editor::ExpandExcerpts"
+    }
   }
 ]

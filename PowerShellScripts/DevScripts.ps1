@@ -46,15 +46,14 @@ function pr_worktree {
 	$repo_filename = Split-Path -Leaf $repo_path
 	$worktree_name = "${repo_filename}_$($branch_name -replace "/|_", "-")"
 	$worktree_path = Join-Path (Split-Path -Parent $repo_path) $worktree_name
-	ex "git worktree add $worktree_path $branch_name"
+	Write-Host "git worktree add $worktree_path $branch_name" -ForegroundColor Magenta
+	git worktree add -- $worktree_path $branch_name
 
 	if (-not $open) {
 		return
 	}
 
-	kitten '@' action new_tab
-	start-sleep -Seconds 2
-	kitten '@' send-text --match 'state:focused' "cd $worktree_path`r"  
+	[void](kitten '@' launch --type=tab --cwd $worktree_path)
 }
 
 function pr_worktree_remove { 

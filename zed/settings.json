@@ -53,8 +53,10 @@
     "dock": "right",
     "default_profile": "ask",
     "default_model": {
+      "effort": "high",
+      "enable_thinking": true,
       "provider": "copilot_chat",
-      "model": "gpt5.6-terra"
+      "model": "gpt-6.2-sol"
     },
     "favorite_models": [],
     "model_parameters": []
@@ -70,6 +72,8 @@
   "ui_font_size": 16.0,
   "linux": {
     "buffer_font_size": 16.5,
+    "agent_buffer_font_size": 16.5,
+    "agent_ui_font_size": 20.0
   },
   "windows": {
     "buffer_font_size": 15.8,

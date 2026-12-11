@@ -53,11 +53,15 @@ $PathSep = [IO.Path]::PathSeparator
 if ($IsWindows) {
 	$global:IsRoot = [bool](([System.Security.Principal.WindowsIdentity]::GetCurrent()).groups -match "S-1-5-32-544") 
 	$username = $env:USERNAME
-	$global:HOSTNAME="$(hostname)"
 } else {
 	$username = $env:USER
 	$global:IsRoot=(id -u) -eq 0
+}
+
+if ($IsLinux) {
 	$global:HOSTNAME=Get-Content /proc/sys/kernel/hostname 
+} else {
+	$global:HOSTNAME="$(hostname)"
 }
 
 function Invoke-ExaLong {

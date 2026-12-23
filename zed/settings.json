@@ -41,7 +41,7 @@
     "group_by": "none",
     "entry_primary_click_action": "view_file",
     "tree_view": true,
-    "dock": "left"
+    "dock": "right"
   },
   "preview_tabs": {
     "enable_preview_from_project_panel": false

@@ -419,11 +419,23 @@ if ($IsLinux) {
 		)
 		& $command_not_found_path @command_not_found_args $commandName
 	}
-	
-	$global:ThemeColorPreference = 
-		(gsettings get org.gnome.desktop.interface color-scheme 2> /dev/null)?.Contains("light") `
-		? [ColorPreference]::Light : [ColorPreference]::Dark
 
+	$gsettings_color_scheme = gsettings get org.gnome.desktop.interface color-scheme 2> /dev/null
+	$global:ThemeColorPreference = if ($null -eq $gsettings_color_scheme) {
+		 [ColorPreference]::Light
+	} else {
+		switch -Wildcard ($gsettings_color_scheme) {
+			"*light*" {
+				[ColorPreference]::light
+			}
+			"*dark*" {
+				[ColorPreference]::light
+			}
+			default {
+				[ColorPreference]::light
+			}
+		}
+	}
 }
 
 if ($env:BAT_THEME -eq $null) {

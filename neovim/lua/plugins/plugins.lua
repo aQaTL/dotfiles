@@ -23,12 +23,15 @@ return {
 				contrast = ""
 			})
 
-			local theme_preference = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme")
-			if string.find(theme_preference, "light") then
-				vim.o.background = "light"
-			else
-				vim.o.background = "dark"
+			local theme_preference = "dark"
+			if vim.fn.has("linux") == 1 then
+				local color_scheme = vim.fn.system(
+					"gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null"
+				):lower()
+				local preference = color_scheme:match("light") or color_scheme:match("dark")
+				theme_preference = preference or "light"
 			end
+			vim.o.background = theme_preference
 
 			vim.cmd([[colorscheme gruvbox]])
 		end,

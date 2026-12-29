@@ -34,6 +34,19 @@ require("lazy").setup({
 
 -- LSP SETUP
 
+local function set_document_highlight_colors()
+	local background = vim.o.background == "light" and "#d5c4a1" or "#4c4744"
+	vim.api.nvim_set_hl(0, "LspReferenceText", { bg = background })
+	vim.api.nvim_set_hl(0, "LspReferenceRead", { link = "LspReferenceText" })
+	vim.api.nvim_set_hl(0, "LspReferenceWrite", { link = "LspReferenceText" })
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("my.lsp.colors", { clear = true }),
+	callback = set_document_highlight_colors,
+})
+set_document_highlight_colors()
+
 local telescope = require("telescope.builtin")
 local mason = require("mason")
 
@@ -135,16 +148,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<F7>", telescope.lsp_references, opts)
 		vim.keymap.set("n", "<leader><leader>", telescope.lsp_dynamic_workspace_symbols, opts)
 		vim.keymap.set("n", "<leader>w", telescope.lsp_workspace_symbols, opts)
-
-
-		-- configure document_highlight colors
-		local theme_preference = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme")
-		if string.find(theme_preference, "light") then
-			vim.cmd([[ highlight LspReferenceText guibg=#d5c4a1 ]]) -- slightly brighter than CursorLine
-		else
-			vim.cmd([[ highlight LspReferenceText guibg=#4c4744 ]]) -- slightly brighter than CursorLine
-		end
-		vim.cmd([[ highlight link LspReferenceRead CursorLine ]])
-		vim.cmd([[ highlight link LspReferenceWrite CursorLine ]])
 	end
 })

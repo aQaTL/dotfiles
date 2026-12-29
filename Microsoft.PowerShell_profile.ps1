@@ -2,6 +2,7 @@
 
 $OSC = "`e]"
 $ST = "`e\"
+$PSStyle.FileInfo.Directory = "`e[34m"
 
 function Prompt {
 	[string]$currentDir = (Get-Location).Path
@@ -437,6 +438,8 @@ if ($IsLinux) {
 		}
 	}
 }
+
+Update-FormatData -PrependPath (Join-Path $DotfilesDir 'FileListing.Format.ps1xml')
 
 if ($env:BAT_THEME -eq $null) {
 	$env:BAT_THEME = "gruvbox-${global:ThemeColorPreference}"
